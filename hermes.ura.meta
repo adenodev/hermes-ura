@@ -1,0 +1,20 @@
+name hermes-ura
+version 0.1.0
+abi uracil.service.v1
+mode rootless
+platform wasm32
+entry enclave_init
+fn enclave_init functions/enclave_init.c
+fn-language enclave_init c
+fn save_event functions/save_event.c
+fn-language save_event c
+fn get_events functions/get_events.c
+fn-language get_events c
+fn check_ota functions/check_ota.c
+fn-language check_ota c
+fn rollback functions/rollback.c
+fn-language rollback c
+perm storage.indexeddb crypto.subtle network.fetch
+cauth-enabled true
+cauth-mode transtoken
+desc Hermes URA - capability-based microkernel enclave for Kairos
